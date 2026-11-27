@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raeve ERP · Return & exchange</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#1B1F2A}
+a{color:#1E6B4F}a:hover{color:#154D39}
+.nav a{display:block;padding:10px 14px;border-radius:8px;color:#C9D1E0;text-decoration:none;font-size:14px}
+.nav a:hover{background:#23325A;color:#fff}
+.nav a.on{background:#1E6B4F;color:#fff;font-weight:600}
+.lock{font-size:11px;color:#9AA6BD;margin-left:6px}
+.card{background:#fff;border:1px solid #E3E6EB;border-radius:12px}
+.lbl{font-size:12px;font-weight:600;color:#5B6472;text-transform:uppercase;letter-spacing:.04em}
+.inp{width:100%;box-sizing:border-box;height:44px;border:1px solid #C9CED6;border-radius:8px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#1B1F2A}
+.btn{height:44px;padding:0 18px;border-radius:8px;border:1px solid #C9CED6;background:#fff;font:inherit;font-weight:600;font-size:14px;color:#1B1F2A;cursor:pointer}
+.btn.pri{background:#1E6B4F;border-color:#1E6B4F;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:#5B6472;font-weight:600;padding:10px 12px;border-bottom:1px solid #E3E6EB;white-space:nowrap}
+td{padding:12px;border-bottom:1px solid #EEF0F3;white-space:nowrap}
+.num{text-align:right}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+</style>
+<script src="mini.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:10;background:#16213A;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">&larr; All screens</a>
+<script>
+class Component extends DCLogic {
+  state = { mode: 'return', sel: { 0: true }, dmg: {} };
+  renderVals() {
+    const f = (n) => '₹' + Math.abs(n).toLocaleString('en-IN');
+    const exc = this.state.mode === 'exchange';
+    const src = [
+      { name: 'Formal Shirt – White', price: 1100, paid: 1050 },
+      { name: 'Cotton Trousers – Navy', price: 1400, paid: 1400 },
+      { name: 'Kurta – Cream', price: 1800, paid: 1800 }
+    ];
+    let count = 0, ret = 0;
+    const items = src.map((s, i) => {
+      const on = !!this.state.sel[i], bad = !!this.state.dmg[i];
+      if (on) { count++; ret += s.paid; }
+      return {
+        name: s.name, price: f(s.price), paid: f(s.paid),
+        mark: on ? '✓' : '',
+        boxStyle: 'width:28px;height:28px;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;' + (on ? 'background:#1E6B4F;border:2px solid #1E6B4F;color:#fff' : 'background:#fff;border:2px solid #9AA3B0;color:#fff'),
+        toggle: () => this.setState({ sel: { ...this.state.sel, [i]: !on } }),
+        cond: bad ? 'Damaged' : 'Good',
+        condStyle: 'height:32px;padding:0 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (bad ? 'background:#FDECEC;border:1px solid #F2B8B5;color:#B42318' : 'background:#E6F2EC;border:1px solid #A7D3BE;color:#154D39'),
+        dmg: () => this.setState({ dmg: { ...this.state.dmg, [i]: !bad } })
+      };
+    });
+    const seg = (on) => 'height:40px;padding:0 16px;border:0;border-radius:8px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;' + (on ? 'background:#1E6B4F;color:#fff' : 'background:transparent;color:#3A4250');
+    const diff = exc ? 1300 - ret : -ret;
+    return {
+      items, isExc: exc, count, retAmt: f(ret),
+      retStyle: seg(!exc), excStyle: seg(exc),
+      setRet: () => this.setState({ mode: 'return' }),
+      setExc: () => this.setState({ mode: 'exchange' }),
+      resultLabel: diff > 0 ? 'Customer pays' : diff < 0 ? 'Give back to customer' : 'Nothing to pay',
+      resultAmt: f(diff),
+      resultColor: diff > 0 ? '#1B1F2A' : '#B42318',
+      payLabel: diff > 0 ? 'Customer pays by' : 'Refund by',
+      saveLabel: exc ? 'Save exchange & print slip' : 'Save return & print slip'
+    };
+  }
+}
+dcMount(Component, "<div style=\"display:flex;flex-wrap:wrap;min-height:900px\">\n  <aside style=\"flex:1 1 200px;background:#16213A;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px\">\n    <div style=\"color:#fff;font-weight:700;font-size:20px;letter-spacing:.06em;padding:0 8px\">RAEVE<div style=\"font-size:11px;font-weight:500;color:#9AA6BD;letter-spacing:.02em\">Men's Wear · ERP<\/div><\/div>\n    <nav class=\"nav\" style=\"display:flex;flex-direction:column;gap:4px\" aria-label=\"Main\">\n      <a href=\"dashboard.html\">Dashboard<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"billing.html\">New bill<\/a>\n      <a class=\"on\" href=\"returns.html\">Return / exchange<\/a>\n      <a href=\"products.html\">Products &amp; stock<\/a>\n      <a href=\"dues.html\">Wholesale dues<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"reports.html\">Sales reports<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"returns.html\">Settings<span class=\"lock\">Owner<\/span><\/a>\n    <\/nav>\n    <div style=\"margin-top:auto;font-size:13px;color:#C9D1E0;padding:0 8px\">Signed in as<div style=\"color:#fff;font-weight:600\">Staff · Counter 1<\/div><\/div>\n  <\/aside>\n  <main style=\"flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px\">\n    <header style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between\">\n      <div>\n        <h1 style=\"margin:0;font-size:24px\">Return / exchange<\/h1>\n        <div style=\"font-size:13px;color:#5B6472;margin-top:4px\">Find the original bill, tick the items coming back<\/div>\n      <\/div>\n      <div role=\"group\" aria-label=\"Type\" style=\"display:flex;background:#E9ECF1;border-radius:10px;padding:4px;gap:4px\">\n        <button style=\"{{retStyle}}\" onClick=\"{{setRet}}\">Return (money back)<\/button>\n        <button style=\"{{excStyle}}\" onClick=\"{{setExc}}\">Exchange<\/button>\n      <\/div>\n    <\/header>\n\n    <section class=\"card\" style=\"padding:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end\">\n      <label style=\"flex:1 1 260px;display:flex;flex-direction:column;gap:8px\"><span class=\"lbl\">Bill number or customer mobile<\/span><input class=\"inp\" value=\"1052\"><\/label>\n      <button class=\"btn pri\">Find bill<\/button>\n      <div style=\"flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;padding-top:6px\">\n        <span><b>Bill #1052<\/b> · 21 Nov 2026 · Rahul K · 98470 12345<\/span>\n        <span style=\"color:#154D39;background:#E6F2EC;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600\">Day 6 of 10 · return allowed<\/span>\n      <\/div>\n    <\/section>\n\n    <div style=\"display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start\">\n      <section class=\"card\" style=\"flex:999 1 560px;min-width:0;padding:20px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px\">\n        <h2 style=\"margin:0;font-size:17px\">Items on this bill<\/h2>\n        <div style=\"overflow-x:auto\">\n          <table>\n            <thead><tr><th>Coming back<\/th><th>Item<\/th><th class=\"num\">Price<\/th><th class=\"num\">Customer paid<\/th><th>Condition<\/th><\/tr><\/thead>\n            <tbody>\n              <sc-for list=\"{{items}}\" as=\"it\" hint-placeholder-count=\"3\">\n                <tr>\n                  <td><button style=\"{{it.boxStyle}}\" onClick=\"{{it.toggle}}\" aria-label=\"Select item\">{{it.mark}}<\/button><\/td>\n                  <td style=\"font-weight:600\">{{it.name}}<\/td>\n                  <td class=\"num\" style=\"color:#5B6472\">{{it.price}}<\/td>\n                  <td class=\"num\" style=\"font-weight:600\">{{it.paid}}<\/td>\n                  <td><button style=\"{{it.condStyle}}\" onClick=\"{{it.dmg}}\">{{it.cond}}<\/button><\/td>\n                <\/tr>\n              <\/sc-for>\n            <\/tbody>\n          <\/table>\n        <\/div>\n        <div style=\"font-size:13px;color:#5B6472;background:#F1F3F6;border-radius:8px;padding:10px 12px\">Refund is what the customer <b>actually paid<\/b>, after discount. Good items go back into stock; <b>Damaged<\/b> items go to the damaged list instead.<\/div>\n        <label style=\"display:flex;flex-direction:column;gap:8px\"><span class=\"lbl\">Reason<\/span><input class=\"inp\" value=\"Size too small\"><\/label>\n      <\/section>\n\n      <aside style=\"flex:1 1 320px;display:flex;flex-direction:column;gap:16px\">\n        <sc-if value=\"{{isExc}}\" hint-placeholder-val=\"{{ false }}\">\n          <section class=\"card\" style=\"padding:20px;display:flex;flex-direction:column;gap:12px\">\n            <span class=\"lbl\">New item (scan)<\/span>\n            <input class=\"inp\" style=\"border:2px solid #1E6B4F\" placeholder=\"Scan the new item\">\n            <div class=\"row\" style=\"background:#F5F6F8;border-radius:8px;padding:10px 12px\"><span style=\"font-weight:600\">Linen Shirt – Blue<\/span><span style=\"font-weight:600\">₹1,300<\/span><\/div>\n          <\/section>\n        <\/sc-if>\n        <section class=\"card\" style=\"padding:20px;display:flex;flex-direction:column;gap:10px\">\n          <span class=\"lbl\">Summary<\/span>\n          <div class=\"row\"><span>Items coming back<\/span><span>{{count}}<\/span><\/div>\n          <div class=\"row\"><span>Value returned<\/span><span>{{retAmt}}<\/span><\/div>\n          <sc-if value=\"{{isExc}}\" hint-placeholder-val=\"{{ false }}\">\n            <div class=\"row\"><span>New item<\/span><span>₹1,300<\/span><\/div>\n          <\/sc-if>\n          <div class=\"row\" style=\"font-size:20px;font-weight:700;padding-top:10px;border-top:1px solid #EEF0F3;color:{{resultColor}}\"><span>{{resultLabel}}<\/span><span>{{resultAmt}}<\/span><\/div>\n          <span class=\"lbl\" style=\"margin-top:6px\">{{payLabel}}<\/span>\n          <div style=\"display:flex;gap:8px\">\n            <button class=\"btn\" style=\"flex:1;background:#E6F2EC;border:2px solid #1E6B4F;color:#154D39\">Cash<\/button>\n            <button class=\"btn\" style=\"flex:1\">UPI<\/button>\n            <button class=\"btn\" style=\"flex:1\">Card<\/button>\n          <\/div>\n          <a href=\"receipt.html\" class=\"btn pri\" style=\"display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:6px\">{{saveLabel}}<\/a>\n          <div style=\"font-size:12px;color:#5B6472\">Saved with staff name and time. Owners see every return in the returns report.<\/div>\n        <\/section>\n      <\/aside>\n    <\/div>\n    <div style=\"font-size:12px;color:#5B6472\">Sample data for the mockup only. Try ticking items and switching between Return and Exchange.<\/div>\n  <\/main>\n<\/div>");
+</script>
+</body>
+</html>

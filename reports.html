@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raeve ERP · Sales reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#1B1F2A}
+a{color:#1E6B4F}a:hover{color:#154D39}
+.nav a{display:block;padding:10px 14px;border-radius:8px;color:#C9D1E0;text-decoration:none;font-size:14px}
+.nav a:hover{background:#23325A;color:#fff}
+.nav a.on{background:#1E6B4F;color:#fff;font-weight:600}
+.lock{font-size:11px;color:#9AA6BD;margin-left:6px}
+.card{background:#fff;border:1px solid #E3E6EB;border-radius:12px}
+.lbl{font-size:12px;font-weight:600;color:#5B6472;text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:24px;font-weight:700;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:#5B6472;font-weight:600;padding:10px 12px;border-bottom:1px solid #E3E6EB;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #EEF0F3;white-space:nowrap}
+.num{text-align:right}
+</style>
+<script src="mini.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:10;background:#16213A;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">&larr; All screens</a>
+<script>
+class Component extends DCLogic {
+  state = { p: 'month' };
+  renderVals() {
+    const f = (n) => '₹' + n.toLocaleString('en-IN');
+    const P = {
+      day: { period: 'Today · Friday, 27 November 2026', s: [18450, 14, 23, 650, 1050], col: 'Hour', title: 'By hour',
+        rows: [['10–12', 2, 2950, 0], ['12–2', 3, 3800, 0], ['2–4', 2, 1100, 0], ['4–6', 4, 3150, 0], ['6–8', 3, 2850, 4600]] },
+      week: { period: 'This week · 23 – 27 November 2026', s: [92300, 71, 118, 3400, 2850], col: 'Day', title: 'By day',
+        rows: [['Mon 23', 13, 12400, 4800], ['Tue 24', 12, 13900, 0], ['Wed 25', 16, 15200, 6500], ['Thu 26', 16, 17050, 4000], ['Fri 27', 14, 13850, 4600]] },
+      month: { period: 'This month · November 2026', s: [342800, 412, 655, 12900, 9600], col: 'Week', title: 'By week',
+        rows: [['1 – 7 Nov', 98, 64200, 18500], ['8 – 14 Nov', 104, 70100, 22000], ['15 – 21 Nov', 139, 73400, 2300], ['22 – 27 Nov', 71, 62400, 29900]] },
+      year: { period: 'This year · 2026', s: [3486000, 4210, 6830, 131500, 88400], col: 'Month', title: 'By month (latest five)',
+        rows: [['Jul', 380, 228000, 74000], ['Aug', 402, 241500, 69000], ['Sep', 455, 262000, 88000], ['Oct', 498, 301000, 96500], ['Nov', 412, 274050, 68750]] }
+    }[this.state.p];
+    const seg = (on) => 'height:40px;padding:0 16px;border:0;border-radius:8px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;' + (on ? 'background:#1E6B4F;color:#fff' : 'background:transparent;color:#3A4250');
+    const k = this.state.p === 'day' ? 0.05 : this.state.p === 'week' ? 0.27 : this.state.p === 'month' ? 1 : 10;
+    const items = [['Formal Shirt – White', 112, 3, 1100], ['Polo T-Shirt – Black', 128, 2, 750], ['Mundu – Gold Border', 151, 1, 650], ['Cotton Trousers – Navy', 79, 2, 1400], ['Jeans – Dark Wash', 84, 4, 1600], ['Kurta – Cream', 52, 1, 1800]];
+    return {
+      period: P.period, breakCol: P.col, breakTitle: P.title,
+      s: { sales: f(P.s[0]), bills: P.s[1].toLocaleString('en-IN'), pcs: P.s[2].toLocaleString('en-IN'), disc: f(P.s[3]), ret: f(P.s[4]) },
+      rows: P.rows.map(([k2, b, r, w]) => ({ k: k2, b, rt: f(r), wh: w ? f(w) : '—', t: f(r + w) })),
+      byItem: items.map(([n, p, r, pr]) => { const pp = Math.max(1, Math.round(p * k)), rr = Math.round(r * Math.min(k, 1)); return { n, p: pp, r: rr, v: f((pp - rr) * pr) }; }),
+      tabs: ['day', 'week', 'month', 'year'].map((id) => ({ label: id[0].toUpperCase() + id.slice(1), style: seg(this.state.p === id), pick: () => this.setState({ p: id }) }))
+    };
+  }
+}
+dcMount(Component, "<div style=\"display:flex;flex-wrap:wrap;min-height:900px\">\n  <aside style=\"flex:1 1 200px;background:#16213A;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px\">\n    <div style=\"color:#fff;font-weight:700;font-size:20px;letter-spacing:.06em;padding:0 8px\">RAEVE<div style=\"font-size:11px;font-weight:500;color:#9AA6BD;letter-spacing:.02em\">Men's Wear · ERP<\/div><\/div>\n    <nav class=\"nav\" style=\"display:flex;flex-direction:column;gap:4px\" aria-label=\"Main\">\n      <a href=\"dashboard.html\">Dashboard<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"billing.html\">New bill<\/a>\n      <a href=\"returns.html\">Return / exchange<\/a>\n      <a href=\"products.html\">Products &amp; stock<\/a>\n      <a href=\"dues.html\">Wholesale dues<span class=\"lock\">Owner<\/span><\/a>\n      <a class=\"on\" href=\"reports.html\">Sales reports<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"reports.html\">Settings<span class=\"lock\">Owner<\/span><\/a>\n    <\/nav>\n    <div style=\"margin-top:auto;font-size:13px;color:#C9D1E0;padding:0 8px\">Signed in as<div style=\"color:#fff;font-weight:600\">Owner<\/div><\/div>\n  <\/aside>\n  <main style=\"flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px\">\n    <header style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between\">\n      <div>\n        <h1 style=\"margin:0;font-size:24px\">Sales reports<\/h1>\n        <div style=\"font-size:13px;color:#5B6472;margin-top:4px\">{{period}}<\/div>\n      <\/div>\n      <div role=\"group\" aria-label=\"Period\" style=\"display:flex;background:#E9ECF1;border-radius:10px;padding:4px;gap:4px\">\n        <sc-for list=\"{{tabs}}\" as=\"t\" hint-placeholder-count=\"4\"><button style=\"{{t.style}}\" onClick=\"{{t.pick}}\">{{t.label}}<\/button><\/sc-for>\n      <\/div>\n    <\/header>\n\n    <div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px\">\n      <div class=\"card\" style=\"padding:18px\"><div class=\"lbl\">Total sales<\/div><div class=\"big\">{{s.sales}}<\/div><\/div>\n      <div class=\"card\" style=\"padding:18px\"><div class=\"lbl\">Bills<\/div><div class=\"big\">{{s.bills}}<\/div><\/div>\n      <div class=\"card\" style=\"padding:18px\"><div class=\"lbl\">Pieces sold<\/div><div class=\"big\">{{s.pcs}}<\/div><\/div>\n      <div class=\"card\" style=\"padding:18px\"><div class=\"lbl\">Discount given<\/div><div class=\"big\" style=\"color:#B45309\">{{s.disc}}<\/div><\/div>\n      <div class=\"card\" style=\"padding:18px\"><div class=\"lbl\">Returns<\/div><div class=\"big\" style=\"color:#B42318\">{{s.ret}}<\/div><\/div>\n    <\/div>\n\n    <div style=\"display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start\">\n      <section class=\"card\" style=\"flex:1 1 420px;min-width:0;padding:20px;box-sizing:border-box\">\n        <h2 style=\"margin:0 0 8px;font-size:17px\">{{breakTitle}}<\/h2>\n        <div style=\"overflow-x:auto\">\n          <table>\n            <thead><tr><th>{{breakCol}}<\/th><th class=\"num\">Bills<\/th><th class=\"num\">Retail<\/th><th class=\"num\">Wholesale<\/th><th class=\"num\">Total<\/th><\/tr><\/thead>\n            <tbody>\n              <sc-for list=\"{{rows}}\" as=\"r\" hint-placeholder-count=\"6\">\n                <tr><td style=\"font-weight:600\">{{r.k}}<\/td><td class=\"num\">{{r.b}}<\/td><td class=\"num\">{{r.rt}}<\/td><td class=\"num\">{{r.wh}}<\/td><td class=\"num\" style=\"font-weight:700\">{{r.t}}<\/td><\/tr>\n              <\/sc-for>\n            <\/tbody>\n          <\/table>\n        <\/div>\n      <\/section>\n      <section class=\"card\" style=\"flex:1 1 420px;min-width:0;padding:20px;box-sizing:border-box\">\n        <h2 style=\"margin:0 0 8px;font-size:17px\">Sales by item<\/h2>\n        <div style=\"overflow-x:auto\">\n          <table>\n            <thead><tr><th>Item<\/th><th class=\"num\">Pieces<\/th><th class=\"num\">Returned<\/th><th class=\"num\">Net sales<\/th><\/tr><\/thead>\n            <tbody>\n              <sc-for list=\"{{byItem}}\" as=\"i\" hint-placeholder-count=\"6\">\n                <tr><td style=\"font-weight:600\">{{i.n}}<\/td><td class=\"num\">{{i.p}}<\/td><td class=\"num\" style=\"color:#5B6472\">{{i.r}}<\/td><td class=\"num\" style=\"font-weight:700\">{{i.v}}<\/td><\/tr>\n              <\/sc-for>\n            <\/tbody>\n          <\/table>\n        <\/div>\n      <\/section>\n    <\/div>\n    <div style=\"font-size:12px;color:#5B6472\">Sample data for the mockup only. Totals are after discounts and returns. Click Day / Week / Month / Year to switch.<\/div>\n  <\/main>\n<\/div>");
+</script>
+</body>
+</html>

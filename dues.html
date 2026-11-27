@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raeve ERP · Wholesale dues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#1B1F2A}
+a{color:#1E6B4F}a:hover{color:#154D39}
+.nav a{display:block;padding:10px 14px;border-radius:8px;color:#C9D1E0;text-decoration:none;font-size:14px}
+.nav a:hover{background:#23325A;color:#fff}
+.nav a.on{background:#1E6B4F;color:#fff;font-weight:600}
+.lock{font-size:11px;color:#9AA6BD;margin-left:6px}
+.card{background:#fff;border:1px solid #E3E6EB;border-radius:12px}
+.lbl{font-size:12px;font-weight:600;color:#5B6472;text-transform:uppercase;letter-spacing:.04em}
+.inp{width:100%;box-sizing:border-box;height:44px;border:1px solid #C9CED6;border-radius:8px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#1B1F2A}
+.btn{height:44px;padding:0 18px;border-radius:8px;border:1px solid #C9CED6;background:#fff;font:inherit;font-weight:600;font-size:14px;color:#1B1F2A;cursor:pointer}
+.btn.pri{background:#1E6B4F;border-color:#1E6B4F;color:#fff}
+.f{font-size:13px;color:#5B6472;display:flex;flex-direction:column;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:#5B6472;font-weight:600;padding:10px 12px;border-bottom:1px solid #E3E6EB;white-space:nowrap}
+td{padding:12px;border-bottom:1px solid #EEF0F3;white-space:nowrap}
+.num{text-align:right}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+</style>
+<script src="mini.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:10;background:#16213A;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">&larr; All screens</a>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const old = 'background:#FFFAEB';
+    const d = [
+      ['Sri Murugan Textiles', '94470 55120', '27 Nov', '12 Nov', '₹28,000', ''],
+      ['New Style Garments', '98951 20431', '27 Nov', '02 Oct', '₹21,500', old],
+      ['Royal Menswear', '99610 88214', '18 Nov', '20 Nov', '₹14,000', ''],
+      ['City Fashion Hub', '97452 30019', '09 Nov', '09 Nov', '₹9,800', ''],
+      ['Kerala Dress Point', '94960 71102', '22 Oct', '15 Oct', '₹7,200', old],
+      ['Star Collections', '90370 66431', '25 Nov', '25 Nov', '₹4,000', ''],
+      ['Al Ameen Traders', '85479 11026', '14 Nov', '21 Nov', '₹2,000', '']
+    ];
+    return { rows: d.map(([n, m, lb, lp, bal, rs]) => ({ n, m, lb, lp, bal, rs })) };
+  }
+}
+dcMount(Component, "<div style=\"display:flex;flex-wrap:wrap;min-height:900px\">\n  <aside style=\"flex:1 1 200px;background:#16213A;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px\">\n    <div style=\"color:#fff;font-weight:700;font-size:20px;letter-spacing:.06em;padding:0 8px\">RAEVE<div style=\"font-size:11px;font-weight:500;color:#9AA6BD;letter-spacing:.02em\">Men's Wear · ERP<\/div><\/div>\n    <nav class=\"nav\" style=\"display:flex;flex-direction:column;gap:4px\" aria-label=\"Main\">\n      <a href=\"dashboard.html\">Dashboard<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"billing.html\">New bill<\/a>\n      <a href=\"returns.html\">Return / exchange<\/a>\n      <a href=\"products.html\">Products &amp; stock<\/a>\n      <a class=\"on\" href=\"dues.html\">Wholesale dues<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"reports.html\">Sales reports<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"dues.html\">Settings<span class=\"lock\">Owner<\/span><\/a>\n    <\/nav>\n    <div style=\"margin-top:auto;font-size:13px;color:#C9D1E0;padding:0 8px\">Signed in as<div style=\"color:#fff;font-weight:600\">Owner<\/div><\/div>\n  <\/aside>\n  <main style=\"flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px\">\n    <header style=\"display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between\">\n      <div>\n        <h1 style=\"margin:0;font-size:24px\">Wholesale dues<\/h1>\n        <div style=\"font-size:13px;color:#5B6472;margin-top:4px\">Customers who bought on credit and still owe money<\/div>\n      <\/div>\n      <div class=\"card\" style=\"padding:12px 18px;text-align:right\"><div class=\"lbl\">Total pending<\/div><div style=\"font-size:24px;font-weight:700;color:#B42318\">₹86,500<\/div><\/div>\n    <\/header>\n\n    <div style=\"display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start\">\n      <section class=\"card\" style=\"flex:999 1 560px;min-width:0;padding:20px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px\">\n        <input class=\"inp\" placeholder=\"Search customer name or mobile\" aria-label=\"Search customers\">\n        <div style=\"overflow-x:auto\">\n          <table>\n            <thead><tr><th>Customer<\/th><th>Mobile<\/th><th>Last bill<\/th><th>Last payment<\/th><th class=\"num\">Balance due<\/th><th><\/th><\/tr><\/thead>\n            <tbody>\n              <sc-for list=\"{{rows}}\" as=\"c\" hint-placeholder-count=\"7\">\n                <tr style=\"{{c.rs}}\"><td style=\"font-weight:600\">{{c.n}}<\/td><td style=\"color:#5B6472\">{{c.m}}<\/td><td>{{c.lb}}<\/td><td>{{c.lp}}<\/td><td class=\"num\" style=\"font-weight:700;color:#B42318\">{{c.bal}}<\/td><td><a href=\"dues.html\" style=\"font-size:13px\">Receive<\/a><\/td><\/tr>\n              <\/sc-for>\n            <\/tbody>\n          <\/table>\n        <\/div>\n        <div style=\"font-size:12px;color:#5B6472\">Sorted by highest balance. Rows shaded amber have not paid anything for 30+ days.<\/div>\n      <\/section>\n\n      <aside style=\"flex:1 1 320px;display:flex;flex-direction:column;gap:16px\">\n        <section class=\"card\" style=\"padding:20px;display:flex;flex-direction:column;gap:12px\">\n          <h2 style=\"margin:0;font-size:17px\">Record payment<\/h2>\n          <div style=\"background:#F5F6F8;border-radius:8px;padding:12px\">\n            <div style=\"font-weight:600\">Sri Murugan Textiles<\/div>\n            <div class=\"row\" style=\"padding-bottom:0\"><span style=\"color:#5B6472\">Balance due now<\/span><span style=\"font-weight:700;color:#B42318\">₹28,000<\/span><\/div>\n          <\/div>\n          <label class=\"f\">Amount received (₹)<input class=\"inp\" value=\"10,000\"><\/label>\n          <span class=\"lbl\">Paid by<\/span>\n          <div style=\"display:flex;gap:8px\">\n            <button class=\"btn\" style=\"flex:1\">Cash<\/button>\n            <button class=\"btn\" style=\"flex:1;background:#E6F2EC;border:2px solid #1E6B4F;color:#154D39\">UPI<\/button>\n            <button class=\"btn\" style=\"flex:1\">Card<\/button>\n          <\/div>\n          <label class=\"f\">Note (optional)<input class=\"inp\" value=\"GPay ref 4471\"><\/label>\n          <div class=\"row\" style=\"font-size:17px;font-weight:700;border-top:1px solid #EEF0F3;padding-top:10px\"><span>Balance after this<\/span><span>₹18,000<\/span><\/div>\n          <button class=\"btn pri\">Save payment &amp; print receipt<\/button>\n        <\/section>\n      <\/aside>\n    <\/div>\n    <div style=\"font-size:12px;color:#5B6472\">Sample data for the mockup only. Staff see a customer's balance only while billing that customer.<\/div>\n  <\/main>\n<\/div>");
+</script>
+</body>
+</html>

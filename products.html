@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raeve ERP · Products & stock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#1B1F2A}
+a{color:#1E6B4F}a:hover{color:#154D39}
+.nav a{display:block;padding:10px 14px;border-radius:8px;color:#C9D1E0;text-decoration:none;font-size:14px}
+.nav a:hover{background:#23325A;color:#fff}
+.nav a.on{background:#1E6B4F;color:#fff;font-weight:600}
+.lock{font-size:11px;color:#9AA6BD;margin-left:6px}
+.card{background:#fff;border:1px solid #E3E6EB;border-radius:12px}
+.lbl{font-size:12px;font-weight:600;color:#5B6472;text-transform:uppercase;letter-spacing:.04em}
+.inp{width:100%;box-sizing:border-box;height:44px;border:1px solid #C9CED6;border-radius:8px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#1B1F2A}
+.btn{height:44px;padding:0 18px;border-radius:8px;border:1px solid #C9CED6;background:#fff;font:inherit;font-weight:600;font-size:14px;color:#1B1F2A;cursor:pointer}
+.btn.pri{background:#1E6B4F;border-color:#1E6B4F;color:#fff}
+.f{font-size:13px;color:#5B6472;display:flex;flex-direction:column;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:#5B6472;font-weight:600;padding:10px 12px;border-bottom:1px solid #E3E6EB;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #EEF0F3;white-space:nowrap}
+.num{text-align:right}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px}
+.bars{height:40px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 3px,#111 3px 4px,#fff 4px 6px,#111 6px 9px,#fff 9px 10px,#111 10px 11px,#fff 11px 14px)}
+</style>
+<script src="mini.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:10;background:#16213A;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">&larr; All screens</a>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const ok = 'background:#E6F2EC;color:#154D39', low = 'background:#FEF3C7;color:#92400E';
+    const f = (n) => '₹' + n.toLocaleString('en-IN');
+    const rows = [
+      ['RV0001', 'Formal Shirt – White', 1100, 900, 62, 38],
+      ['RV0002', 'Formal Shirt – Sky Blue', 1100, 900, 48, 31],
+      ['RV0003', 'Linen Shirt – Blue', 1300, 1050, 4, 22],
+      ['RV0004', 'Cotton Trousers – Navy', 1400, 1150, 55, 27],
+      ['RV0005', 'Jeans – Dark Wash', 1600, 1300, 5, 29],
+      ['RV0006', 'Polo T-Shirt – Black', 750, 600, 80, 44],
+      ['RV0007', 'Kurta – Cream', 1800, 1500, 3, 18],
+      ['RV0008', 'Mundu – Gold Border', 650, 520, 120, 52]
+    ];
+    return {
+      items: rows.map(([code, name, r, w, q, sold]) => ({ code, name, r: f(r), w: f(w), q, sold, ss: q <= 5 ? low : ok }))
+    };
+  }
+}
+dcMount(Component, "<div style=\"display:flex;flex-wrap:wrap;min-height:880px\">\n  <aside style=\"flex:1 1 200px;background:#16213A;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px\">\n    <div style=\"color:#fff;font-weight:700;font-size:20px;letter-spacing:.06em;padding:0 8px\">RAEVE<div style=\"font-size:11px;font-weight:500;color:#9AA6BD;letter-spacing:.02em\">Men's Wear · ERP<\/div><\/div>\n    <nav class=\"nav\" style=\"display:flex;flex-direction:column;gap:4px\" aria-label=\"Main\">\n      <a href=\"dashboard.html\">Dashboard<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"billing.html\">New bill<\/a>\n      <a href=\"returns.html\">Return / exchange<\/a>\n      <a class=\"on\" href=\"products.html\">Products &amp; stock<\/a>\n      <a href=\"dues.html\">Wholesale dues<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"reports.html\">Sales reports<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"products.html\">Settings<span class=\"lock\">Owner<\/span><\/a>\n    <\/nav>\n    <div style=\"margin-top:auto;font-size:13px;color:#C9D1E0;padding:0 8px\">Signed in as<div style=\"color:#fff;font-weight:600\">Owner<\/div><\/div>\n  <\/aside>\n  <main style=\"flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px\">\n    <header style=\"display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between\">\n      <div>\n        <h1 style=\"margin:0;font-size:24px\">Products &amp; stock<\/h1>\n        <div style=\"font-size:13px;color:#5B6472;margin-top:4px\">10 products · 486 pieces in stock · 3 running low<\/div>\n      <\/div>\n      <div style=\"display:flex;gap:8px;flex-wrap:wrap\">\n        <button class=\"btn\">Print barcode labels<\/button>\n        <button class=\"btn pri\">+ Add product<\/button>\n      <\/div>\n    <\/header>\n\n    <div style=\"display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start\">\n      <section class=\"card\" style=\"flex:999 1 560px;min-width:0;padding:20px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px\">\n        <div style=\"display:flex;gap:10px;flex-wrap:wrap\">\n          <input class=\"inp\" style=\"flex:1 1 220px\" placeholder=\"Search by name or code\" aria-label=\"Search products\">\n          <button class=\"btn\">All<\/button><button class=\"btn\" style=\"color:#92400E;border-color:#F3C77B;background:#FEF6E7\">Low stock<\/button>\n        <\/div>\n        <div style=\"overflow-x:auto\">\n          <table>\n            <thead><tr><th>Code<\/th><th>Product<\/th><th class=\"num\">Retail<\/th><th class=\"num\">Wholesale<\/th><th class=\"num\">In stock<\/th><th class=\"num\">Sold (month)<\/th><th><\/th><\/tr><\/thead>\n            <tbody>\n              <sc-for list=\"{{items}}\" as=\"p\" hint-placeholder-count=\"8\">\n                <tr><td style=\"color:#5B6472\">{{p.code}}<\/td><td style=\"font-weight:600\">{{p.name}}<\/td><td class=\"num\">{{p.r}}<\/td><td class=\"num\">{{p.w}}<\/td><td class=\"num\"><span class=\"pill\" style=\"{{p.ss}}\">{{p.q}}<\/span><\/td><td class=\"num\">{{p.sold}}<\/td><td><a href=\"products.html\" style=\"font-size:13px\">Edit<\/a><\/td><\/tr>\n              <\/sc-for>\n            <\/tbody>\n          <\/table>\n        <\/div>\n      <\/section>\n\n      <aside style=\"flex:1 1 300px;display:flex;flex-direction:column;gap:16px\">\n        <section class=\"card\" style=\"padding:20px;display:flex;flex-direction:column;gap:12px\">\n          <h2 style=\"margin:0;font-size:17px\">Add product<\/h2>\n          <label class=\"f\">Product name<input class=\"inp\" value=\"Linen Shirt – Olive\"><\/label>\n          <div style=\"display:flex;gap:10px\">\n            <label class=\"f\" style=\"flex:1\">Retail price (₹)<input class=\"inp\" value=\"1,300\"><\/label>\n            <label class=\"f\" style=\"flex:1\">Wholesale price (₹)<input class=\"inp\" value=\"1,050\"><\/label>\n          <\/div>\n          <div style=\"display:flex;gap:10px\">\n            <label class=\"f\" style=\"flex:1\">Opening stock<input class=\"inp\" value=\"40\"><\/label>\n            <label class=\"f\" style=\"flex:1\">Alert below<input class=\"inp\" value=\"5\"><\/label>\n          <\/div>\n          <div style=\"font-size:12px;color:#5B6472\">The barcode is created automatically when you save.<\/div>\n          <button class=\"btn pri\">Save product<\/button>\n        <\/section>\n        <section class=\"card\" style=\"padding:20px;display:flex;flex-direction:column;gap:12px\">\n          <h2 style=\"margin:0;font-size:17px\">Label preview<\/h2>\n          <div style=\"border:1px dashed #C9CED6;border-radius:6px;padding:12px 14px;text-align:center;width:220px;align-self:center;background:#fff\">\n            <div style=\"font-size:11px;font-weight:700;letter-spacing:.08em\">RAEVE<\/div>\n            <div style=\"font-size:12px;margin:2px 0 6px\">Formal Shirt – White<\/div>\n            <div class=\"bars\" aria-hidden=\"true\"><\/div>\n            <div style=\"font-size:12px;letter-spacing:.2em;margin-top:4px\">RV0001<\/div>\n            <div style=\"font-size:15px;font-weight:700;margin-top:2px\">₹1,100<\/div>\n          <\/div>\n          <label class=\"f\">Copies to print<input class=\"inp\" value=\"24\"><\/label>\n          <div style=\"font-size:12px;color:#5B6472\">Prints on A4 sticker sheets (65 labels per sheet).<\/div>\n        <\/section>\n      <\/aside>\n    <\/div>\n    <div style=\"font-size:12px;color:#5B6472\">Sample data for the mockup only. Staff can see prices and stock but cannot edit them.<\/div>\n  <\/main>\n<\/div>");
+</script>
+</body>
+</html>

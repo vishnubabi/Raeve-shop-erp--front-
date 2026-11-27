@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raeve ERP · Owner dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#1B1F2A}
+a{color:#1E6B4F}a:hover{color:#154D39}
+.nav a{display:block;padding:10px 14px;border-radius:8px;color:#C9D1E0;text-decoration:none;font-size:14px}
+.nav a:hover{background:#23325A;color:#fff}
+.nav a.on{background:#1E6B4F;color:#fff;font-weight:600}
+.lock{font-size:11px;color:#9AA6BD;margin-left:6px}
+.card{background:#fff;border:1px solid #E3E6EB;border-radius:12px}
+.lbl{font-size:12px;font-weight:600;color:#5B6472;text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:28px;font-weight:700;margin-top:6px}
+.sub{font-size:13px;color:#5B6472;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:#5B6472;font-weight:600;padding:10px 12px;border-bottom:1px solid #E3E6EB;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #EEF0F3;white-space:nowrap}
+.num{text-align:right}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px}
+</style>
+<script src="mini.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:10;background:#16213A;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">&larr; All screens</a>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const R = 'background:#E8EEF9;color:#1F3B73', W = 'background:#EFE7F6;color:#5B2A86';
+    return {
+      bills: [
+        { no: '#1052', t: '7:42 pm', c: 'Rahul K', type: 'Retail', ts: R, pay: 'UPI', amt: '₹5,650' },
+        { no: '#1051', t: '7:10 pm', c: 'Sri Murugan Textiles', type: 'Wholesale', ts: W, pay: 'Cash + credit', amt: '₹4,600' },
+        { no: '#1050', t: '6:35 pm', c: 'Anoop M', type: 'Retail', ts: R, pay: 'Cash', amt: '₹1,100' },
+        { no: '#1049', t: '5:58 pm', c: 'Faizal P', type: 'Retail', ts: R, pay: 'Card', amt: '₹2,950' },
+        { no: '#1048', t: '5:12 pm', c: 'Vijay S', type: 'Retail', ts: R, pay: 'UPI', amt: '₹1,800' },
+        { no: '#1047', t: '4:40 pm', c: 'New Style Garments', type: 'Wholesale', ts: W, pay: 'Credit', amt: '₹9,200' }
+      ],
+      low: [
+        { n: 'Kurta – Cream', q: 3 },
+        { n: 'Linen Shirt – Blue', q: 4 },
+        { n: 'Jeans – Dark Wash', q: 5 }
+      ]
+    };
+  }
+}
+dcMount(Component, "<div style=\"display:flex;flex-wrap:wrap;min-height:880px\">\n  <aside style=\"flex:1 1 200px;background:#16213A;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px\">\n    <div style=\"color:#fff;font-weight:700;font-size:20px;letter-spacing:.06em;padding:0 8px\">RAEVE<div style=\"font-size:11px;font-weight:500;color:#9AA6BD;letter-spacing:.02em\">Men's Wear · ERP<\/div><\/div>\n    <nav class=\"nav\" style=\"display:flex;flex-direction:column;gap:4px\" aria-label=\"Main\">\n      <a class=\"on\" href=\"dashboard.html\">Dashboard<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"billing.html\">New bill<\/a>\n      <a href=\"returns.html\">Return / exchange<\/a>\n      <a href=\"products.html\">Products &amp; stock<\/a>\n      <a href=\"dues.html\">Wholesale dues<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"reports.html\">Sales reports<span class=\"lock\">Owner<\/span><\/a>\n      <a href=\"dashboard.html\">Settings<span class=\"lock\">Owner<\/span><\/a>\n    <\/nav>\n    <div style=\"margin-top:auto;font-size:13px;color:#C9D1E0;padding:0 8px\">Signed in as<div style=\"color:#fff;font-weight:600\">Owner<\/div><\/div>\n  <\/aside>\n  <main style=\"flex:999 1 560px;min-width:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px\">\n    <header style=\"display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between\">\n      <div>\n        <h1 style=\"margin:0;font-size:24px\">Good evening<\/h1>\n        <div class=\"sub\">Friday, 27 November 2026 · Today's summary<\/div>\n      <\/div>\n      <a href=\"billing.html\" style=\"height:44px;padding:0 18px;border-radius:8px;background:#1E6B4F;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;text-decoration:none\">+ New bill<\/a>\n    <\/header>\n\n    <div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px\">\n      <div class=\"card\" style=\"padding:18px\"><div class=\"lbl\">Today's sales<\/div><div class=\"big\">₹18,450<\/div><div class=\"sub\">14 bills · 23 pieces<\/div><\/div>\n      <div class=\"card\" style=\"padding:18px\"><div class=\"lbl\">This month<\/div><div class=\"big\">₹3,42,800<\/div><div class=\"sub\">412 bills<\/div><\/div>\n      <div class=\"card\" style=\"padding:18px\"><div class=\"lbl\">Discount given today<\/div><div class=\"big\" style=\"color:#B45309\">₹650<\/div><div class=\"sub\">on 6 bills<\/div><\/div>\n      <div class=\"card\" style=\"padding:18px\"><div class=\"lbl\">Wholesale dues<\/div><div class=\"big\" style=\"color:#B42318\">₹86,500<\/div><div class=\"sub\">7 customers owe money<\/div><\/div>\n    <\/div>\n\n    <div style=\"display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start\">\n      <section class=\"card\" style=\"flex:999 1 520px;min-width:0;padding:20px;box-sizing:border-box\">\n        <div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:8px\"><h2 style=\"margin:0;font-size:17px\">Recent bills<\/h2><a href=\"reports.html\" style=\"font-size:14px\">All sales →<\/a><\/div>\n        <div style=\"overflow-x:auto\">\n          <table>\n            <thead><tr><th>Bill<\/th><th>Time<\/th><th>Customer<\/th><th>Type<\/th><th>Payment<\/th><th class=\"num\">Amount<\/th><\/tr><\/thead>\n            <tbody>\n              <sc-for list=\"{{bills}}\" as=\"b\" hint-placeholder-count=\"6\">\n                <tr><td style=\"font-weight:600\">{{b.no}}<\/td><td style=\"color:#5B6472\">{{b.t}}<\/td><td>{{b.c}}<\/td><td><span class=\"pill\" style=\"{{b.ts}}\">{{b.type}}<\/span><\/td><td>{{b.pay}}<\/td><td class=\"num\" style=\"font-weight:600\">{{b.amt}}<\/td><\/tr>\n              <\/sc-for>\n            <\/tbody>\n          <\/table>\n        <\/div>\n      <\/section>\n\n      <aside style=\"flex:1 1 300px;display:flex;flex-direction:column;gap:16px\">\n        <section class=\"card\" style=\"padding:20px\">\n          <div style=\"display:flex;justify-content:space-between;align-items:center\"><h2 style=\"margin:0;font-size:17px\">Low stock<\/h2><span class=\"pill\" style=\"background:#FEF3C7;color:#92400E\">3 items<\/span><\/div>\n          <div style=\"display:flex;flex-direction:column;margin-top:10px\">\n            <sc-for list=\"{{low}}\" as=\"l\" hint-placeholder-count=\"3\">\n              <div style=\"display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEF0F3;font-size:14px\"><span>{{l.n}}<\/span><span style=\"font-weight:700;color:#B45309\">{{l.q}} left<\/span><\/div>\n            <\/sc-for>\n          <\/div>\n          <a href=\"products.html\" style=\"display:block;margin-top:10px;font-size:14px\">View stock →<\/a>\n        <\/section>\n        <section class=\"card\" style=\"padding:20px\">\n          <h2 style=\"margin:0;font-size:17px\">Today's returns<\/h2>\n          <div style=\"font-size:14px;margin-top:10px;display:flex;flex-direction:column;gap:8px\">\n            <div style=\"display:flex;justify-content:space-between\"><span>Returns<\/span><span style=\"font-weight:600\">1 · ₹1,050<\/span><\/div>\n            <div style=\"display:flex;justify-content:space-between\"><span>Exchanges<\/span><span style=\"font-weight:600\">2<\/span><\/div>\n            <div style=\"display:flex;justify-content:space-between\"><span>Damaged items<\/span><span style=\"font-weight:600;color:#B42318\">0<\/span><\/div>\n          <\/div>\n        <\/section>\n      <\/aside>\n    <\/div>\n    <div style=\"font-size:12px;color:#5B6472\">Sample data for the mockup only. Staff do not see this screen.<\/div>\n  <\/main>\n<\/div>");
+</script>
+</body>
+</html>

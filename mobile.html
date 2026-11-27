@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raeve ERP · Phone view</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.card{background:#fff;border:1px solid #E3E6EB;border-radius:12px}
+.lbl{font-size:12px;font-weight:600;color:#5B6472;text-transform:uppercase;letter-spacing:.04em}
+.inp{width:100%;box-sizing:border-box;height:44px;border:1px solid #C9CED6;border-radius:8px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#1B1F2A}
+.r{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+</style>
+<script src="mini.js"></script>
+</head>
+<body>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#D9DDE3;padding:24px;box-sizing:border-box"><div id="app"></div></div>
+<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:10;background:#16213A;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">&larr; All screens</a>
+<script>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+dcMount(Component, "<div style=\"width:390px;height:844px;box-sizing:border-box;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#1B1F2A;display:flex;flex-direction:column\">\n  <header style=\"background:#16213A;color:#fff;padding:16px;display:flex;align-items:center;justify-content:space-between\">\n    <button aria-label=\"Open menu\" style=\"width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center\">\n      <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h16M4 18h16\"><\/path><\/svg>\n    <\/button>\n    <div style=\"text-align:center\"><div style=\"font-weight:700;letter-spacing:.08em\">RAEVE<\/div><div style=\"font-size:11px;color:#C9D1E0\">New bill #1052<\/div><\/div>\n    <div style=\"width:44px\"><\/div>\n  <\/header>\n  <div style=\"flex:1;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:12px\">\n    <div role=\"group\" aria-label=\"Bill type\" style=\"display:flex;background:#E9ECF1;border-radius:10px;padding:4px;gap:4px\">\n      <button style=\"flex:1;height:40px;border:0;border-radius:8px;font:inherit;font-weight:600;background:#1E6B4F;color:#fff\">Retail<\/button>\n      <button style=\"flex:1;height:40px;border:0;border-radius:8px;font:inherit;font-weight:600;background:transparent;color:#3A4250\">Wholesale<\/button>\n    <\/div>\n    <input class=\"inp\" style=\"border:2px solid #1E6B4F;height:50px\" placeholder=\"Scan or type product code\" aria-label=\"Scan barcode\">\n    <div class=\"card\" style=\"padding:4px 14px\">\n      <div style=\"padding:10px 0;border-bottom:1px solid #EEF0F3\">\n        <div class=\"r\"><span style=\"font-weight:600\">Formal Shirt – White<\/span><span style=\"font-weight:700\">₹1,050<\/span><\/div>\n        <div class=\"r\" style=\"font-size:12px;color:#5B6472;margin-top:2px\"><span>1 × ₹1,100<\/span><span style=\"color:#B45309;font-weight:600\">Discount ₹50<\/span><\/div>\n      <\/div>\n      <div style=\"padding:10px 0;border-bottom:1px solid #EEF0F3\">\n        <div class=\"r\"><span style=\"font-weight:600\">Cotton Trousers – Navy<\/span><span style=\"font-weight:700\">₹2,800<\/span><\/div>\n        <div class=\"r\" style=\"font-size:12px;color:#5B6472;margin-top:2px\"><span>2 × ₹1,400<\/span><span><\/span><\/div>\n      <\/div>\n      <div style=\"padding:10px 0\">\n        <div class=\"r\"><span style=\"font-weight:600\">Kurta – Cream<\/span><span style=\"font-weight:700\">₹1,800<\/span><\/div>\n        <div class=\"r\" style=\"font-size:12px;color:#5B6472;margin-top:2px\"><span>1 × ₹1,800<\/span><span><\/span><\/div>\n      <\/div>\n    <\/div>\n    <div class=\"card\" style=\"padding:14px;display:flex;flex-direction:column;gap:10px\">\n      <span class=\"lbl\">Customer<\/span>\n      <input class=\"inp\" value=\"98470 12345\" aria-label=\"Mobile number\">\n      <input class=\"inp\" value=\"Rahul K\" aria-label=\"Customer name\">\n    <\/div>\n    <div style=\"display:flex;gap:8px\">\n      <button style=\"flex:1;height:44px;border-radius:8px;font:inherit;font-weight:600;background:#fff;border:1px solid #C9CED6;color:#1B1F2A\">Cash<\/button>\n      <button style=\"flex:1;height:44px;border-radius:8px;font:inherit;font-weight:600;background:#E6F2EC;border:2px solid #1E6B4F;color:#154D39\">UPI<\/button>\n      <button style=\"flex:1;height:44px;border-radius:8px;font:inherit;font-weight:600;background:#fff;border:1px solid #C9CED6;color:#1B1F2A\">Card<\/button>\n    <\/div>\n  <\/div>\n  <footer style=\"background:#fff;border-top:1px solid #E3E6EB;padding:14px 16px;display:flex;align-items:center;gap:12px\">\n    <div style=\"flex:1\"><div style=\"font-size:12px;color:#5B6472\">Total · 4 pieces<\/div><div style=\"font-size:22px;font-weight:700\">₹5,650<\/div><\/div>\n    <a href=\"receipt.html\" style=\"height:48px;padding:0 22px;border-radius:10px;background:#1E6B4F;color:#fff;font-weight:600;display:flex;align-items:center;text-decoration:none\">Save &amp; print<\/a>\n  <\/footer>\n<\/div>");
+</script>
+</body>
+</html>
